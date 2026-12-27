@@ -8,7 +8,7 @@
 	},
 	"id": "snix.milestone_percentage_flashes",
 	"name": "Milestone Flashes",
-	"version": "v1.1.1",
+	"version": "v1.2.0",
 	"developer": "Snix",
 	"description": "Flashes the percentage label with colorful animations when reaching certain milestones in levels",
 	"settings": {
