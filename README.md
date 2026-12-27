@@ -21,7 +21,7 @@ A Geometry Dash mod that adds colorful visual celebrations when you reach progre
 
 ## Settings
 
-- **100% Celebration** (off by default): when you complete a level, the percentage label flashes in rainbow colors while the progress bar spins and bounces around the screen for about two seconds.
+- **100% Celebration** (off by default): when you reach 100%, the percentage label flashes in rainbow colors while the progress bar spins and bounces around the screen for about two seconds.
 
 ## Usage
 

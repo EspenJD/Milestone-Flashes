@@ -7,7 +7,7 @@
 ## v1.2.0
 - Updated for Geometry Dash 2.2091 and Geode 6.2.0
 - Added a flash at 100%
-- Added the 100% Celebration setting: the progress bar spins and bounces around the screen when you complete a level (off by default)
+- Added the 100% Celebration setting: the progress bar spins and bounces around the screen when you reach 100% (off by default)
 - Fixed milestones only flashing in the first attempt after entering a level
 - Fixed milestones before a checkpoint or start position flashing as soon as the attempt starts
 - Platformer levels are left alone, because they have no percentage
