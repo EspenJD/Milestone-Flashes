@@ -6,17 +6,12 @@ A Geometry Dash mod that adds colorful visual celebrations when you reach progre
 
 ## Features
 
-✨ **Visual Milestone Celebrations**: Flash animations when you reach:
-- **25%**, **50%**, **75%**, **90%**, **95%**, and **100%** completion!
-
-🎨 **Smooth Animations**: Uses Cocos2d-x CCTintTo and CCScaleTo for fluid color transitions and scaling effects
-
-🔧 **Clean Integration**: Works seamlessly with existing UI, animations reset cleanly to original state
-
-🎯 **Smart Retry Handling**: Milestone flags reset automatically when you die and retry, so you'll see celebrations again on new attempts
-
-🎉 **Epic 100% Celebration**: Optional spectacular finale with progress bar spinning, bouncing, and rainbow effects (disabled by default)
-
+- **Visual Milestone Celebrations**: Flash animations when you reach:
+  - **25%**, **50%**, **75%**, **90%**, **95%** and **100%**.
+- **Smooth Animations**: Uses Cocos2d-x CCTintTo and CCScaleTo for fluid color transitions and scaling effects
+- **Clean Integration**: Works seamlessly with existing UI, animations reset cleanly to original state
+- **Smart Retry Handling**: Milestones reset when you die and retry, so you'll see celebrations again on new attempts
+- **100% Celebration**: Optional finale with the progress bar spinning, bouncing and flashing in rainbow colors (disabled by default)
 
 ## Installation
 
