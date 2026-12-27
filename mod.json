@@ -1,21 +1,26 @@
 {
-	"geode": "4.8.0",
+	"geode": "6.2.0",
 	"gd": {
-		"win": "2.2074",
-		"android": "2.2074",
-		"mac": "2.2074",
-		"ios": "2.2074"
+		"win": "2.2091",
+		"android": "2.2091",
+		"mac": "2.2091",
+		"ios": "2.2091"
 	},
 	"id": "snix.milestone_percentage_flashes",
 	"name": "Milestone Flashes",
-	"version": "v1.0.0",
+	"version": "v1.2.0",
 	"developer": "Snix",
 	"description": "Flashes the percentage label with colorful animations when reaching certain milestones in levels",
-	"dependencies": {
-		"geode.node-ids": ">=v1.20.0"
+	"settings": {
+		"100-celebration": {
+			"type": "bool",
+			"name": "100% Celebration",
+			"description": "Celebrate with style ;)",
+			"default": false
+		}
 	},
 	"links": {
-		"source": "https://github.com/xnzim/Milestone-Flashes",
+		"source": "https://github.com/EspenJD/Milestone-Flashes",
 		"community": "https://discord.gg/389pKvby2t"
 	},
 	"tags": [
