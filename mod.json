@@ -11,9 +11,6 @@
 	"version": "v1.1.1",
 	"developer": "Snix",
 	"description": "Flashes the percentage label with colorful animations when reaching certain milestones in levels",
-	"dependencies": {
-		"geode.node-ids": ">=v1.20.0"
-	},
 	"settings": {
 		"100-celebration": {
 			"type": "bool",
