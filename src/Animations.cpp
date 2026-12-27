@@ -18,15 +18,6 @@ constexpr std::array<ccColor3B, 6> kRainbow{{
     {255, 0, 0}, {255, 165, 0}, {255, 255, 0}, {0, 255, 0}, {0, 100, 255}, {128, 0, 128},
 }};
 
-// Every animation ends with the normal look of the node, so going to its end
-// gives that look back.
-void finishAnimation(CCNode* node) {
-    if (auto running = static_cast<CCActionInterval*>(node->getActionByTag(kAnimationTag))) {
-        running->update(1.f);
-        node->stopAction(running);
-    }
-}
-
 // Plays the parts at the same time.
 template <class... Parts>
 void play(CCNode* node, Parts*... parts) {
@@ -45,30 +36,47 @@ CCSequence* tints(std::span<ccColor3B const> colors, ccColor3B normal, float sec
     return CCSequence::create(steps);
 }
 
-CCSequence* pulses(std::initializer_list<float> factors, float normal, float seconds, float lastSeconds) {
+CCSequence* pulses(std::initializer_list<float> factors, CCNode* node, float seconds, float lastSeconds) {
+    // Another mod can have stretched the node, so the sides have their own scale.
+    auto const x = node->getScaleX();
+    auto const y = node->getScaleY();
     auto steps = CCArray::create();
     for (auto factor : factors) {
-        steps->addObject(CCScaleTo::create(seconds, normal * factor));
+        steps->addObject(CCScaleTo::create(seconds, x * factor, y * factor));
     }
-    steps->addObject(CCScaleTo::create(lastSeconds, normal));
+    steps->addObject(CCScaleTo::create(lastSeconds, x, y));
     return CCSequence::create(steps);
 }
 
 } // namespace
 
+// Every animation ends with the normal look of the node, so going to its end
+// gives that look back.
+void finishAnimation(CCNode* node) {
+    if (!node) return;
+    if (auto running = static_cast<CCActionInterval*>(node->getActionByTag(kAnimationTag))) {
+        running->update(1.f);
+        node->stopAction(running);
+    }
+}
+
 void flash(CCLabelBMFont* label) {
+    if (!label) return;
     finishAnimation(label);
     play(label,
         tints(kFlashColors, label->getColor(), 0.1f, 0.05f),
-        pulses({1.3f, 1.f, 1.3f, 1.f, 1.3f}, label->getScale(), 0.1f, 0.05f));
+        pulses({1.3f, 1.f, 1.3f, 1.f, 1.3f}, label, 0.1f, 0.05f));
 }
 
 void celebrate(CCLabelBMFont* label, CCSprite* bar) {
-    finishAnimation(label);
-    play(label,
-        tints(kRainbow, label->getColor(), 0.2f, 0.f),
-        pulses({1.5f, 0.8f, 1.5f, 0.8f}, label->getScale(), 0.15f, 0.2f));
+    if (label) {
+        finishAnimation(label);
+        play(label,
+            tints(kRainbow, label->getColor(), 0.2f, 0.f),
+            pulses({1.5f, 0.8f, 1.5f, 0.8f}, label, 0.15f, 0.2f));
+    }
 
+    if (!bar) return;
     finishAnimation(bar);
     auto const screen = CCDirector::get()->getWinSize();
     auto const flyTo = [&](float seconds, float x, float y) {
@@ -76,7 +84,7 @@ void celebrate(CCLabelBMFont* label, CCSprite* bar) {
     };
     play(bar,
         tints(kRainbow, bar->getColor(), 0.2f, 0.f),
-        pulses({1.3f, 0.7f, 1.3f, 0.7f}, bar->getScale(), 0.15f, 0.2f),
+        pulses({1.3f, 0.7f, 1.3f, 0.7f}, bar, 0.15f, 0.2f),
         CCSequence::create(
             CCRotateBy::create(0.3f, 720.f),
             CCRotateBy::create(0.4f, -540.f),

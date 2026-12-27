@@ -26,6 +26,8 @@ class $modify(MilestonePlayLayer, PlayLayer) {
         auto& reached = m_fields->m_reached;
         // The game updates the progress bar while it resets, which is no progress.
         reached = kLevelEnd;
+        finishAnimation(m_percentageLabel);
+        finishAnimation(m_progressBar);
         PlayLayer::resetLevel();
         // A checkpoint or start position can be past some of the milestones.
         reached = this->getCurrentPercent();
