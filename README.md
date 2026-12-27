@@ -8,9 +8,8 @@ A Geometry Dash mod that adds colorful visual celebrations when you reach progre
 
 - **Visual Milestone Celebrations**: Flash animations when you reach:
   - **25%**, **50%**, **75%**, **90%**, **95%** and **100%**.
-- **Smooth Animations**: Uses Cocos2d-x CCTintTo and CCScaleTo for fluid color transitions and scaling effects
-- **Clean Integration**: Works seamlessly with existing UI, animations reset cleanly to original state
-- **Smart Retry Handling**: Milestones reset when you die and retry, so you'll see celebrations again on new attempts
+- **Clean Integration**: The label returns to its original color and size after every animation
+- **Every Attempt Counts**: Milestones flash again in each attempt, but only those you pass yourself, not the ones before a checkpoint or start position
 - **100% Celebration**: Optional finale with the progress bar spinning, bouncing and flashing in rainbow colors (disabled by default)
 
 ## Installation
@@ -22,19 +21,16 @@ A Geometry Dash mod that adds colorful visual celebrations when you reach progre
 
 ## Settings
 
-🎉 **100% Celebration** (Default: OFF)
-- Enable this setting for an epic visual celebration when completing levels at 100%
-- When enabled, the progress bar will spin rapidly, bounce around the screen, and flash rainbow colors
-- The celebration includes synchronized animations on both the percentage label and progress bar
-- Duration: ~3-4 seconds of spectacular effects before returning to normal
+- **100% Celebration** (off by default): when you complete a level, the percentage label flashes in rainbow colors while the progress bar spins and bounces around the screen for about two seconds.
 
 ## Usage
 
-Simply play any level normally! The mod will automatically detect when you reach milestone percentages and trigger the colorful flash animations on the percentage label.
+Play any level normally. The percentage label flashes when you pass a milestone. The percentage has to be visible, which is an option of the game itself. Platformer levels have no percentage and therefore no milestones.
 
-**For regular milestones (25%, 50%, 75%, 90%, 95%):** No configuration needed - just play and enjoy!
+## Requirements
 
-**For 100% celebration:** Enable the "100% Celebration" setting in mod options for the full spectacular finale experience.
+- Geometry Dash 2.2091 on Windows, Android, macOS or iOS
+- Geode 6.2.0 or newer
 
 ## Build instructions
 For more info, see [geode docs](https://docs.geode-sdk.org/getting-started/create-mod#build)
